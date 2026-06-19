@@ -1,0 +1,23 @@
+{
+  "name": "Aditya Sharma Portfolio",
+  "short_name": "Aditya Sharma",
+  "description": "Java Backend Developer portfolio — Spring Boot, Microservices, PostgreSQL, Docker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e8f0f8",
+  "theme_color": "#3b7dd8",
+  "lang": "en-IN",
+  "categories": ["portfolio", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

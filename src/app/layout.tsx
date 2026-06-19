@@ -6,6 +6,9 @@ import { AudioProvider } from "@/components/providers/AudioProvider";
 import { ClientBackground, ClientLoadingScreen } from "@/components/providers/ClientComponents";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,32 +21,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Aditya Sharma — Java Backend Developer",
-    template: "%s | Aditya Sharma",
-  },
-  description:
-    "Building scalable backend systems using Java, Spring Boot, Microservices, PostgreSQL, Docker, Spring Security, Spring Cloud, and Distributed System principles.",
-  keywords: [
-    "Java Developer",
-    "Backend Developer",
-    "Spring Boot",
-    "Microservices",
-    "PostgreSQL",
-    "Docker",
-    "Spring Security",
-    "Spring Cloud",
-    "Distributed Systems",
-    "Aditya Sharma",
-  ],
-  authors: [{ name: "Aditya Sharma" }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: "Aditya Sharma — Java Backend Developer",
-    description:
-      "Building scalable backend systems using Java, Spring Boot, Microservices, PostgreSQL, Docker, Spring Security, Spring Cloud, and Distributed System principles.",
-    siteName: "Aditya Sharma Portfolio",
+  metadataBase: new URL(siteConfig.url),
+  ...buildPageMetadata(),
+  manifest: "/manifest.json",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
 };
 
@@ -59,6 +43,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
+        <JsonLd />
         <ThemeProvider>
           <AudioProvider>
             <ClientLoadingScreen />

@@ -69,7 +69,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="navbar-active"
-                      className="absolute inset-0 rounded-lg bg-white/10 border border-white/12"
+                      className="absolute inset-0 rounded-lg bg-white/20 border border-white/25"
                       transition={{
                         type: "spring",
                         stiffness: 380,

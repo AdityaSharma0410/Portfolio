@@ -74,7 +74,7 @@ export default function Timeline({ events }: TimelineProps) {
                   : "md:pl-8 md:text-left"
               }`}
             >
-              <GlassCard className="p-6">
+              <GlassCard className="p-6" interactive>
                 <span
                   className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3"
                   style={{

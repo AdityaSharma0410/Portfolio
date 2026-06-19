@@ -64,7 +64,7 @@ export default function ResumePageClient() {
       <section className="px-6 pb-24">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection delay={0.05}>
-            <GlassCard className="p-0 overflow-hidden">
+            <GlassCard className="p-0 overflow-hidden" tilt={false} depth>
               <iframe
                 ref={iframeRef}
                 src={resumeConfig.path}

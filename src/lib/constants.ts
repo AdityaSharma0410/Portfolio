@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Aditya Sharma — Java Backend Developer",
   description:
     "Building scalable backend systems using Java, Spring Boot, Microservices, PostgreSQL, Docker, Spring Security, Spring Cloud, and Distributed System principles.",
-  url: "https://adityasharma.dev",
+  url: "https://adityasharma0410.in",
   role: "Java Backend Developer",
   tagline:
     "Building scalable backend systems using Java, Spring Boot, Microservices, PostgreSQL, Docker, Spring Security, Spring Cloud, and Distributed System principles.",

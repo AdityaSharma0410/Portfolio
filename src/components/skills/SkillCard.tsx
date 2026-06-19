@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GlassCard from "@/components/ui/GlassCard";
+import SkillLogo3D from "@/components/skills/SkillLogo3D";
 
 interface SkillCardProps {
   name: string;
@@ -26,7 +27,8 @@ export default function SkillCard({
   return (
     <GlassCard
       className="p-0 cursor-pointer"
-      tilt
+      interactive
+      hoverAccent
       glow
       glowColor={brandColor}
       onClick={() => setExpanded(!expanded)}
@@ -34,20 +36,7 @@ export default function SkillCard({
       <div className="p-5">
         {/* Header */}
         <div className="flex items-start gap-4 mb-4">
-          <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 p-2"
-            style={{
-              backgroundColor: `${brandColor}12`,
-              border: `1px solid ${brandColor}25`,
-            }}
-          >
-            <img
-              src={logo}
-              alt={name}
-              className="w-7 h-7 object-contain"
-              loading="lazy"
-            />
-          </div>
+          <SkillLogo3D src={logo} alt={name} brandColor={brandColor} />
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-foreground text-sm mb-1">
               {name}

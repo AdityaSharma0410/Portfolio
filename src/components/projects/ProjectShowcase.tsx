@@ -159,7 +159,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
         <AnimatedSection delay={0.05} animation="tile-drop">
           <div className="grid grid-cols-2 gap-4 mb-8">
             {project.galleryImages.map((img, i) => (
-              <GlassCard key={i} className="p-0 overflow-hidden h-40 sm:h-48" tilt>
+              <GlassCard key={i} className="p-0 overflow-hidden h-40 sm:h-48" interactive>
                 <div className="relative w-full h-full">
                   <Image
                     src={img}
@@ -211,7 +211,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             transition={{ duration: 0.3 }}
           >
             <div className="grid lg:grid-cols-2 gap-6 mb-6">
-              <GlassCard className="p-6 sm:p-8">
+              <GlassCard className="p-6 sm:p-8" depth>
                 <h3 className="text-lg font-bold mb-4 text-foreground">
                   About This Project
                 </h3>
@@ -219,7 +219,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
                   {project.longDescription}
                 </p>
               </GlassCard>
-              <GlassCard className="p-6 sm:p-8">
+              <GlassCard className="p-6 sm:p-8" depth>
                 <h3 className="text-lg font-bold mb-4 text-foreground">
                   Key Features
                 </h3>
@@ -252,7 +252,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             transition={{ duration: 0.3 }}
           >
             {/* Architecture Diagram */}
-            <GlassCard className="p-6 sm:p-8 mb-6">
+            <GlassCard className="p-6 sm:p-8 mb-6" depth>
               <h3 className="text-lg font-bold mb-6 text-foreground">
                 System Architecture
               </h3>
@@ -260,7 +260,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             </GlassCard>
 
             {/* Architecture Highlights */}
-            <GlassCard className="p-6 sm:p-8">
+            <GlassCard className="p-6 sm:p-8" depth>
               <h3 className="text-lg font-bold mb-4 text-foreground">
                 Architecture Highlights
               </h3>
@@ -297,7 +297,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
                   <StaggerItem key={service.name}>
                     <GlassCard
                       className="p-6 h-full"
-                      tilt
+                      interactive
                       glow
                       glowColor={project.accentColor}
                     >
@@ -338,7 +338,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             <div className="space-y-6">
               {project.challenges.map((challenge, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <GlassCard className="p-6 sm:p-8">
+                  <GlassCard className="p-6 sm:p-8" depth>
                     <div className="flex items-start gap-3 mb-4">
                       <div className="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0">
                         <AlertTriangle className="w-4 h-4 text-amber-500" />
@@ -380,7 +380,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <GlassCard className="p-6 sm:p-8">
+            <GlassCard className="p-6 sm:p-8" depth>
               <h3 className="text-lg font-bold mb-6 text-foreground">
                 Future Roadmap
               </h3>

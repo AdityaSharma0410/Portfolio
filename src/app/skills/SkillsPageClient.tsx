@@ -57,7 +57,7 @@ export default function SkillsPageClient() {
               ).length;
               return (
                 <StaggerItem key={category}>
-                  <GlassCard className="p-4 text-center">
+                  <GlassCard className="p-4 text-center" interactive glow glowColor={color}>
                     <Icon
                       className="w-5 h-5 mx-auto mb-2"
                       style={{ color }}
@@ -132,7 +132,7 @@ export default function SkillsPageClient() {
       <section className="px-6 pb-24">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
-            <GlassCard className="p-8 text-center">
+            <GlassCard className="p-8 text-center" depth>
               <h3 className="text-xl font-bold mb-3 gradient-text">
                 Always Learning
               </h3>

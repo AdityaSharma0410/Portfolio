@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="200" y1="0" x2="200" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b7dd8"/>
+      <stop offset="0.5" stop-color="#4a7c9b"/>
+      <stop offset="1" stop-color="#2d6a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <ellipse cx="200" cy="170" rx="95" ry="110" fill="rgba(255,255,255,0.12)"/>
+  <ellipse cx="200" cy="390" rx="140" ry="170" fill="rgba(255,255,255,0.18)"/>
+  <text x="200" y="235" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="72" font-weight="700">AS</text>
+  <text x="200" y="460" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="Segoe UI, system-ui, sans-serif" font-size="24" font-weight="500">Aditya Sharma</text>
+</svg>

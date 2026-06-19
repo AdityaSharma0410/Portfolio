@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import DeveloperAvatar from "@/components/ui/DeveloperAvatar";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AnimatedSection, {
   StaggerContainer,
@@ -117,16 +117,10 @@ export default function AboutPageClient() {
           />
 
           <AnimatedSection>
-            <GlassCard className="p-8 sm:p-12">
+            <GlassCard className="p-8 sm:p-12" depth>
               <div className="flex flex-col md:flex-row items-start gap-8">
-                <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shrink-0 border border-white/20 shadow-xl">
-                  <Image
-                    src="/images/about/developer.jpg"
-                    alt="Aditya Sharma"
-                    fill
-                    className="object-cover object-top"
-                    priority
-                  />
+                <div className="relative w-28 h-32 sm:w-36 sm:h-40 rounded-2xl overflow-hidden shrink-0 border border-white/30 shadow-2xl ring-1 ring-white/20">
+                  <DeveloperAvatar priority sizes="(max-width: 640px) 112px, 144px" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold mb-3">Aditya Sharma</h3>
@@ -159,7 +153,7 @@ export default function AboutPageClient() {
           <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <GlassCard className="p-6 text-center">
+                <GlassCard className="p-6 text-center" interactive>
                   <div className="text-3xl font-bold gradient-text mb-1">
                     {stat.value}
                   </div>
@@ -199,7 +193,7 @@ export default function AboutPageClient() {
           </AnimatedSection>
 
           <AnimatedSection>
-            <GlassCard className="p-8 sm:p-12">
+            <GlassCard className="p-8 sm:p-12" depth>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
                   The frontend is what users see. The backend is what makes it
@@ -251,7 +245,7 @@ export default function AboutPageClient() {
               <StaggerItem key={principle.title}>
                 <GlassCard
                   className="p-6 h-full"
-                  tilt
+                  interactive
                   glow
                   glowColor={principle.color}
                 >
@@ -284,7 +278,7 @@ export default function AboutPageClient() {
       <section className="px-6 pb-24">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
-            <GlassCard className="p-8 sm:p-12 text-center">
+            <GlassCard className="p-8 sm:p-12 text-center" depth>
               <h2 className="text-2xl sm:text-3xl font-bold mb-6 gradient-text">
                 What&apos;s Next?
               </h2>

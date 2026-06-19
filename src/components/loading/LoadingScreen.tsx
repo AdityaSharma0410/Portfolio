@@ -33,11 +33,18 @@ export default function LoadingScreen() {
     const hasLoaded = sessionStorage.getItem("portfolio-loaded");
     if (hasLoaded) {
       setVisible(false);
+      window.dispatchEvent(new CustomEvent("portfolio:audio-unlock"));
       return;
     }
     startSequence();
     sessionStorage.setItem("portfolio-loaded", "true");
   }, [startSequence]);
+
+  useEffect(() => {
+    if (!visible) {
+      window.dispatchEvent(new CustomEvent("portfolio:audio-unlock"));
+    }
+  }, [visible]);
 
   if (!visible) return null;
 

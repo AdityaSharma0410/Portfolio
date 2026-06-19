@@ -105,6 +105,8 @@ export default function ContactPageClient() {
                   >
                     <GlassCard
                       className="p-4 group"
+                      interactive
+                      hoverAccent
                       glow
                       glowColor={card.color}
                     >
@@ -174,7 +176,7 @@ export default function ContactPageClient() {
 
               {/* Open to work */}
               <AnimatedSection animation="slide-left" delay={0.5}>
-                <GlassCard className="p-5 text-center mt-4">
+                <GlassCard className="p-5 text-center mt-4" depth>
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)] animate-pulse" />
                     <span className="text-sm font-medium text-green-400">
@@ -191,7 +193,7 @@ export default function ContactPageClient() {
             {/* Contact Form — Right Column */}
             <div className="lg:col-span-3">
               <AnimatedSection animation="slide-right">
-                <GlassCard className="p-6 sm:p-8">
+                <GlassCard className="p-6 sm:p-8" depth>
                   <AnimatePresence mode="wait">
                     {submitted ? (
                       <motion.div

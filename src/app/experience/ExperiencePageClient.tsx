@@ -145,7 +145,7 @@ export default function ExperiencePageClient() {
                   </motion.div>
 
                   {/* Company Header Card */}
-                  <GlassCard className="p-6 sm:p-8 mb-6">
+                  <GlassCard className="p-6 sm:p-8 mb-6" depth>
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                       <div>
                         <div className="flex items-center gap-2 mb-2">
@@ -262,7 +262,7 @@ export default function ExperiencePageClient() {
                   </GlassCard>
 
                   {/* Skill growth indicators */}
-                  <GlassCard className="p-4">
+                  <GlassCard className="p-4" interactive>
                     <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                       Skill Growth
                     </h4>

@@ -35,90 +35,104 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const isPlayingRef = useRef(true);
   const userStoppedRef = useRef(false);
+  const unlockBoundRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [volume, setVolumeState] = useState(0.35);
   const [mounted, setMounted] = useState(false);
 
   const playAudio = useCallback(async () => {
     const audio = audioRef.current;
-    if (!audio || userStoppedRef.current) return;
+    if (!audio || userStoppedRef.current) return false;
     try {
-      if (audio.paused) {
-        await audio.play();
-      }
+      if (!audio.paused) return true;
+      audio.muted = false;
+      await audio.play();
+      return true;
     } catch {
-      /* blocked until user clicks toggle */
+      try {
+        audio.muted = true;
+        await audio.play();
+        audio.muted = false;
+        audio.volume = volume;
+        return true;
+      } catch {
+        return false;
+      }
     }
-  }, []);
+  }, [volume]);
+
+  const bindUnlock = useCallback(() => {
+    if (unlockBoundRef.current) return;
+    unlockBoundRef.current = true;
+
+    const tryUnlock = () => {
+      if (isPlayingRef.current && !userStoppedRef.current) {
+        void playAudio();
+      }
+    };
+
+    const events = ["click", "keydown", "touchstart", "pointerdown"] as const;
+    events.forEach((event) => {
+      document.addEventListener(event, tryUnlock, { once: true, passive: true });
+    });
+  }, [playAudio]);
 
   useEffect(() => {
     setMounted(true);
-    // On by default; only stay off if user explicitly turned it off before
     const shouldPlay = localStorage.getItem(STORAGE_KEY) !== "false";
     userStoppedRef.current = !shouldPlay;
+    isPlayingRef.current = shouldPlay;
     setIsPlaying(shouldPlay);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
 
-    let audio: HTMLAudioElement | null = null;
-    let handleVisibility: (() => void) | null = null;
-    let resumeIfNeeded: (() => void) | null = null;
+    const audio = new Audio(AUDIO_SRC);
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = volume;
+    audioRef.current = audio;
 
-    const init = () => {
-      audio = new Audio(AUDIO_SRC);
-      audio.loop = true;
-      audio.preload = "auto";
-      audio.volume = volume;
-      audioRef.current = audio;
-
-      resumeIfNeeded = () => {
-        if (isPlayingRef.current && !userStoppedRef.current) {
-          void playAudio();
-        }
-      };
-
-      handleVisibility = () => {
-        if (document.visibilityState === "visible") resumeIfNeeded?.();
-      };
-
-      audio.addEventListener("ended", resumeIfNeeded);
-      document.addEventListener("visibilitychange", handleVisibility);
-
+    const resumeIfNeeded = () => {
       if (isPlayingRef.current && !userStoppedRef.current) {
         void playAudio();
       }
     };
 
-    const cleanup = () => {
-      if (audio && resumeIfNeeded) {
-        audio.removeEventListener("ended", resumeIfNeeded);
-      }
-      if (handleVisibility) {
-        document.removeEventListener("visibilitychange", handleVisibility);
-      }
-      if (audio) {
-        audio.pause();
-        audio.src = "";
-        audioRef.current = null;
-      }
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") resumeIfNeeded();
     };
 
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(init, { timeout: 300 });
-      return () => {
-        window.cancelIdleCallback(id);
-        cleanup();
-      };
+    audio.addEventListener("ended", resumeIfNeeded);
+    audio.addEventListener("canplaythrough", resumeIfNeeded);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    bindUnlock();
+
+    const handleAudioUnlock = () => {
+      if (isPlayingRef.current && !userStoppedRef.current) {
+        void playAudio();
+      }
+    };
+    window.addEventListener("portfolio:audio-unlock", handleAudioUnlock);
+
+    if (isPlayingRef.current && !userStoppedRef.current) {
+      void playAudio().then((started) => {
+        if (!started) bindUnlock();
+      });
     }
 
-    const id = window.setTimeout(init, 100);
     return () => {
-      window.clearTimeout(id);
-      cleanup();
+      audio.removeEventListener("ended", resumeIfNeeded);
+      audio.removeEventListener("canplaythrough", resumeIfNeeded);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("portfolio:audio-unlock", handleAudioUnlock);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
     };
-  }, [mounted, playAudio]);
+  }, [mounted, playAudio, bindUnlock]);
 
   useEffect(() => {
     if (!audioRef.current) return;

@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
+import DeveloperAvatar from "@/components/ui/DeveloperAvatar";
 import { ArrowRight, FileText, Mail, ChevronDown } from "lucide-react";
 
 export default function HeroContent() {
   return (
-    <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center min-h-screen px-6 gap-8 lg:gap-4">
+    <div className="relative z-20 flex flex-col lg:flex-row items-center justify-center min-h-screen px-6 gap-8 lg:gap-4 pointer-events-auto">
       {/* Left: text content */}
       <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl lg:max-w-none lg:pl-8 xl:pl-16 pt-24 lg:pt-0">
         <motion.div
@@ -60,25 +60,25 @@ export default function HeroContent() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.6 }}
-          className="flex flex-wrap items-center justify-center lg:justify-start gap-3"
+          className="flex flex-wrap items-center justify-center lg:justify-start gap-3 relative z-30"
         >
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#3b7dd8] to-[#3d8b7a] text-white font-medium text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all hover:scale-105"
+            className="relative z-30 group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#3b7dd8] to-[#3d8b7a] text-white font-medium text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all hover:scale-105 pointer-events-auto"
           >
             Explore Projects
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
             href="/resume"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl glass text-foreground font-medium text-sm hover:bg-primary/10 transition-all hover:scale-105"
+            className="relative z-30 group inline-flex items-center gap-2 px-6 py-3 rounded-xl liquid-glass text-foreground font-medium text-sm hover:bg-white/15 transition-all hover:scale-105 pointer-events-auto"
           >
             <FileText size={16} />
             View Resume
           </Link>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl glass text-foreground font-medium text-sm hover:bg-primary/10 transition-all hover:scale-105"
+            className="relative z-30 group inline-flex items-center gap-2 px-6 py-3 rounded-xl liquid-glass text-foreground font-medium text-sm hover:bg-white/15 transition-all hover:scale-105 pointer-events-auto"
           >
             <Mail size={16} />
             Contact Me
@@ -93,13 +93,7 @@ export default function HeroContent() {
         transition={{ delay: 0.6, duration: 0.7 }}
         className="lg:hidden relative w-48 h-48 rounded-2xl overflow-hidden liquid-glass border border-white/20 mb-6"
       >
-        <Image
-          src="/images/about/developer.jpg"
-          alt="Aditya Sharma"
-          fill
-          className="object-cover object-top"
-          priority
-        />
+        <DeveloperAvatar priority className="object-cover object-top" />
       </motion.div>
 
       {/* Right: 3D scene space */}
