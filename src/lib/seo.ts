@@ -91,10 +91,11 @@ export function buildPageMetadata({
       description: pageDescription,
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/og-image.svg`,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} — ${siteConfig.role}`,
+          type: "image/svg+xml",
         },
       ],
     },
@@ -103,7 +104,7 @@ export function buildPageMetadata({
       title: pageTitle,
       description: pageDescription,
       creator: "@AdityaSharma0410",
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/og-image.svg`],
     },
   };
 }
@@ -125,7 +126,7 @@ export function getPersonJsonLd() {
       addressRegion: "Haryana",
       addressCountry: "IN",
     },
-    image: `${siteConfig.url}/images/about/developer.svg`,
+    image: `${siteConfig.url}/og-image.svg`,
     sameAs: [socialLinks.github, socialLinks.linkedin],
     knowsAbout: [
       "Java",

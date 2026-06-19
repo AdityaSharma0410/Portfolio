@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0a1628"/>
+      <stop offset="0.45" stop-color="#1a3a5c"/>
+      <stop offset="1" stop-color="#2d6a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="rgba(91,159,212,0.12)"/>
+  <circle cx="1050" cy="520" r="220" fill="rgba(45,106,90,0.14)"/>
+  <text x="72" y="120" fill="#8ec5ff" font-family="Segoe UI, system-ui, sans-serif" font-size="28" letter-spacing="6">PORTFOLIO</text>
+  <text x="72" y="250" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="88" font-weight="700">Aditya Sharma</text>
+  <text x="72" y="330" fill="#b8d4f0" font-family="Segoe UI, system-ui, sans-serif" font-size="42" font-weight="500">Java Backend Developer</text>
+  <text x="72" y="410" fill="#d7e8f8" font-family="Segoe UI, system-ui, sans-serif" font-size="28">Java · Spring Boot · Microservices · PostgreSQL · Docker</text>
+  <rect x="72" y="470" width="220" height="4" rx="2" fill="#3b7dd8"/>
+</svg>

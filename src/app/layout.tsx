@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   ...buildPageMetadata(),
   manifest: "/manifest.json",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+  },
   formatDetection: {
     email: false,
     address: false,
