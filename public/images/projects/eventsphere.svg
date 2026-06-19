@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="50%" stop-color="#0c2035"/>
+      <stop offset="100%" stop-color="#0a2848"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#3b7dd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Calendar grid -->
+  <rect x="120" y="80" width="560" height="280" rx="12" fill="rgba(14,165,233,0.08)" stroke="rgba(14,165,233,0.3)" stroke-width="1"/>
+  <!-- Calendar header -->
+  <rect x="120" y="80" width="560" height="40" rx="12" fill="rgba(14,165,233,0.15)"/>
+  <text x="400" y="106" text-anchor="middle" fill="#0ea5e9" font-family="system-ui,sans-serif" font-size="16" font-weight="600">March 2026  Events</text>
+  <!-- Event cards -->
+  <rect x="140" y="140" width="150" height="80" rx="8" fill="rgba(59,125,216,0.15)" stroke="#3b7dd8" stroke-width="1"/>
+  <text x="155" y="165" fill="#5b9fd4" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Tech Conference</text>
+  <text x="155" y="185" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="10">Mar 15 " 500 seats</text>
+  <rect x="310" y="140" width="150" height="80" rx="8" fill="rgba(61,139,122,0.15)" stroke="#3d8b7a" stroke-width="1"/>
+  <text x="325" y="165" fill="#3d8b7a" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Workshop</text>
+  <text x="325" y="185" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="10">Mar 22 " 50 seats</text>
+  <rect x="480" y="140" width="150" height="80" rx="8" fill="rgba(14,165,233,0.15)" stroke="#0ea5e9" stroke-width="1"/>
+  <text x="495" y="165" fill="#0ea5e9" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Hackathon</text>
+  <text x="495" y="185" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="10">Mar 28 " 200 seats</text>
+  <!-- Booking bar -->
+  <rect x="140" y="250" width="490" height="40" rx="8" fill="rgba(10,22,40,0.6)" stroke="rgba(14,165,233,0.2)" stroke-width="1"/>
+  <rect x="560" y="250" width="70" height="40" rx="8" fill="url(#accent)"/>
+  <text x="595" y="275" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Book</text>
+  <text x="400" y="390" text-anchor="middle" fill="url(#accent)" font-family="system-ui,sans-serif" font-size="42" font-weight="bold">EventSphere</text>
+  <text x="400" y="420" text-anchor="middle" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="14">Event Management Platform</text>
+</svg>

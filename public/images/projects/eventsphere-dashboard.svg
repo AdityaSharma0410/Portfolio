@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#0c2840"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Dashboard mockup -->
+  <rect x="80" y="50" width="640" height="350" rx="12" fill="rgba(10,22,40,0.9)" stroke="rgba(14,165,233,0.2)" stroke-width="1"/>
+  <!-- Sidebar -->
+  <rect x="80" y="50" width="140" height="350" rx="12" fill="rgba(14,165,233,0.08)"/>
+  <rect x="95" y="80" width="110" height="30" rx="6" fill="rgba(14,165,233,0.2)"/>
+  <rect x="95" y="130" width="110" height="20" rx="4" fill="rgba(91,159,212,0.1)"/>
+  <rect x="95" y="160" width="110" height="20" rx="4" fill="rgba(91,159,212,0.1)"/>
+  <rect x="95" y="190" width="110" height="20" rx="4" fill="rgba(91,159,212,0.1)"/>
+  <!-- Stats cards -->
+  <rect x="240" y="70" width="150" height="80" rx="8" fill="rgba(14,165,233,0.12)" stroke="#0ea5e9" stroke-width="1"/>
+  <text x="255" y="100" fill="#0ea5e9" font-family="system-ui,sans-serif" font-size="24" font-weight="bold">128</text>
+  <text x="255" y="120" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="11">Total Events</text>
+  <rect x="410" y="70" width="150" height="80" rx="8" fill="rgba(61,139,122,0.12)" stroke="#3d8b7a" stroke-width="1"/>
+  <text x="425" y="100" fill="#3d8b7a" font-family="system-ui,sans-serif" font-size="24" font-weight="bold">2.4k</text>
+  <text x="425" y="120" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="11">Bookings</text>
+  <rect x="580" y="70" width="120" height="80" rx="8" fill="rgba(59,125,216,0.12)" stroke="#3b7dd8" stroke-width="1"/>
+  <text x="595" y="100" fill="#3b7dd8" font-family="system-ui,sans-serif" font-size="24" font-weight="bold">94%</text>
+  <text x="595" y="120" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="11">Fill Rate</text>
+  <!-- Chart area -->
+  <rect x="240" y="170" width="460" height="200" rx="8" fill="rgba(14,165,233,0.05)" stroke="rgba(14,165,233,0.15)" stroke-width="1"/>
+  <polyline points="260,330 320,280 380,300 440,220 520,250 580,180 660,200" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+  <text x="400" y="420" text-anchor="middle" fill="#0ea5e9" font-family="system-ui,sans-serif" font-size="16">EventSphere Dashboard</text>
+</svg>

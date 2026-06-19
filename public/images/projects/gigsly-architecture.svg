@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#0c2840"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Architecture layers -->
+  <rect x="100" y="60" width="600" height="60" rx="8" fill="rgba(91,159,212,0.1)" stroke="#5b9fd4" stroke-width="1"/>
+  <text x="120" y="95" fill="#5b9fd4" font-family="system-ui,sans-serif" font-size="14" font-weight="600">API Gateway Layer</text>
+  <rect x="100" y="140" width="600" height="60" rx="8" fill="rgba(61,139,122,0.1)" stroke="#3d8b7a" stroke-width="1"/>
+  <text x="120" y="175" fill="#3d8b7a" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Microservices Layer</text>
+  <rect x="100" y="220" width="600" height="60" rx="8" fill="rgba(74,124,155,0.1)" stroke="#4a7c9b" stroke-width="1"/>
+  <text x="120" y="255" fill="#4a7c9b" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Data Layer (PostgreSQL)</text>
+  <rect x="100" y="300" width="600" height="60" rx="8" fill="rgba(91,159,212,0.08)" stroke="#5b9fd4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="120" y="335" fill="#7a9bb8" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Docker Compose Infrastructure</text>
+  <!-- Arrows -->
+  <path d="M400 120 L400 140" stroke="#5b9fd4" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M400 200 L400 220" stroke="#3d8b7a" stroke-width="2"/>
+  <path d="M400 280 L400 300" stroke="#4a7c9b" stroke-width="2"/>
+  <text x="400" y="420" text-anchor="middle" fill="#5b9fd4" font-family="system-ui,sans-serif" font-size="16">Gigsly Architecture</text>
+</svg>
